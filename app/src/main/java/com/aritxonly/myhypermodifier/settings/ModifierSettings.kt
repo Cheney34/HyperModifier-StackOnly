@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------------
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-11-17 and 2026-11-18 (see MODIFICATIONS.md).
+// This modified work is distributed under the GNU General Public License v3.0;
+// see LICENSE in the project root.
+// ---------------------------------------------------------------------------
 package com.aritxonly.myhypermodifier
 
 import android.content.Context
@@ -32,7 +39,7 @@ data class ModifierSettings(
     val gestureHandleSwipeMotion: Boolean = false,
     val gestureHandleAttachToAppTransition: Boolean = false,
     val gestureHandleTouchAreaDp: Float = GestureHandleTouchArea.DEFAULT_DP,
-    val notificationsEnabled: Boolean = true,
+    val notificationsEnabled: Boolean = false,
     val notificationRadius: Float = 28f,
     val hideHeadsUpMiniBar: Boolean = false,
     val headsUpBottomMarginEnabled: Boolean = false,
@@ -58,11 +65,11 @@ data class ModifierSettings(
     val headsUpBackgroundBlurRadius: Float = 60f,
     /** Multiplies the stock blur radius for shared SystemUI background surfaces. */
     val globalBackgroundBlurPercent: Float = 100f,
-    val shadeBackgroundScaleDisabled: Boolean = true,
+    val shadeBackgroundScaleDisabled: Boolean = false,
     val globalBackgroundDimEnabled: Boolean = false,
     val globalBackgroundDimPercent: Float = 20f,
-    val controlCenterFollowMiLinkBackgroundMaterial: Boolean = true,
-    val controlCenterEnabled: Boolean = true,
+    val controlCenterFollowMiLinkBackgroundMaterial: Boolean = false,
+    val controlCenterEnabled: Boolean = false,
     val controlCenterRadius: Float = 28f,
     val advancedControlCenterCorners: Boolean = false,
     val controlCenterTileRadius: Float = 28f,
@@ -106,7 +113,7 @@ data class ModifierSettings(
     val coverAdaptationEnabled: Boolean = false,
     val desktopStatusBarIconMode: Int = 0,
     val systemBarCompatibilityScrimDisabled: Boolean = false,
-    val androidWidgetStackEnabled: Boolean = false,
+    val androidWidgetStackEnabled: Boolean = true,
     val androidWidgetGlassEnabled: Boolean = false,
     val androidWidgetClockGlassEnabled: Boolean = false,
     val androidWidgetGlassStyles: String = "",
@@ -364,7 +371,7 @@ object ModifierSettingsPresets {
         foldIslandPosition = 0,
         foldInnerHideGestureBar = false,
         coverAdaptationEnabled = false,
-        androidWidgetStackEnabled = false,
+        androidWidgetStackEnabled = true,
         androidWidgetGlassEnabled = false,
         androidWidgetClockGlassEnabled = false,
         bypassHyperMusicCoverClockAdjustment = false,
@@ -906,7 +913,7 @@ object ModifierSettingsStore {
             coverAdaptationEnabled = prefs.getBoolean(CoverAdaptationContract.KEY, false),
             desktopStatusBarIconMode = DesktopStatusBarPolicy.normalize(prefs.getInt(KEY_DESKTOP_STATUS_BAR_ICON_MODE, 0)),
             systemBarCompatibilityScrimDisabled = prefs.getBoolean(SystemBarCompatibilityHooks.KEY, false),
-            androidWidgetStackEnabled = prefs.getBoolean(KEY_DEADLINER_WIDGET_STACK, false),
+            androidWidgetStackEnabled = prefs.getBoolean(KEY_DEADLINER_WIDGET_STACK, true),
             androidWidgetGlassEnabled = prefs.getBoolean(KEY_DEADLINER_WIDGET_GLASS, false),
             androidWidgetClockGlassEnabled = prefs.getBoolean(KEY_DEADLINER_CLOCK_GLASS, false),
             androidWidgetGlassStyles = prefs.getString(KEY_WIDGET_GLASS_STYLES, "") ?: "",

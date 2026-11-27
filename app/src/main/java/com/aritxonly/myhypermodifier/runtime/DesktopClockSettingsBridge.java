@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------------
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-11-17 and 2026-11-18 (see MODIFICATIONS.md).
+// This modified work is distributed under the GNU General Public License v3.0;
+// see LICENSE in the project root.
+// ---------------------------------------------------------------------------
 package com.aritxonly.myhypermodifier;
 
 import android.app.BroadcastOptions;
@@ -56,7 +63,7 @@ final class DesktopClockSettingsBridge {
                         .putExtra("mhm_fold_icon_percent", moduleEnabled && !preferences.getBoolean("systemui_compatibility_mode", false)
                                 ? preferences.getInt(FOLD_ICON, 100) : 100)
                         .putExtra("mhm_desktop_search_4x7", moduleEnabled && preferences.getBoolean(SEARCH, false))
-                        .putExtra("mhm_android_widget_stack", moduleEnabled && preferences.getBoolean(STACK, false))
+                        .putExtra("mhm_android_widget_stack", moduleEnabled && preferences.getBoolean(STACK, true))
                         .putExtra("mhm_android_widget_glass", moduleEnabled && preferences.getBoolean(GLASS, false))
                         .putExtra("mhm_deadliner_clock_glass", moduleEnabled && preferences.getBoolean(EXPERIMENT, false));
                 boolean sentFold = intent.getBooleanExtra("mhm_fold_portrait_dual_page", false);

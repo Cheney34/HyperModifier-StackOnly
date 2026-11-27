@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------------
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-11-17 and 2026-11-18 (see MODIFICATIONS.md).
+// This modified work is distributed under the GNU General Public License v3.0;
+// see LICENSE in the project root.
+// ---------------------------------------------------------------------------
 package com.aritxonly.myhypermodifier;
 
 import android.content.Context;
@@ -75,6 +82,8 @@ public final class MyHyperModifier extends XposedModule {
 
     // Entry-point lifecycle state; domain-specific state belongs to the extracted collaborators.
     private static final boolean LOCKSCREEN_PASSWORD_BACKGROUND_EXPERIMENT_ENABLED = false;
+    /** Stack-only build: keep only the SystemUI→launcher settings bridge + native widget-stack hook. */
+    private static final boolean STACK_ONLY = true;
     private static final AtomicBoolean RESOURCE_HOOKS_INSTALLED = new AtomicBoolean();
     private static final AtomicBoolean SETTINGS_HOOK_INSTALLED = new AtomicBoolean();
     private static final AtomicBoolean APPLICATION_SETTINGS_HOOK_INSTALLED = new AtomicBoolean();
@@ -238,6 +247,22 @@ public final class MyHyperModifier extends XposedModule {
         if (ModuleScopePackage.DOUYIN.equals(packageName) || isDouyinProcess()) return;
         // LSPosed delivers only selected packages. Glass radius must cover every selected UI process.
         if (BuildConfig.APPLICATION_ID.equals(packageName)) return;
+        // Stack-only build: no feature hooks except the SystemUI→launcher settings bridge.
+        if (STACK_ONLY) {
+            if (SYSTEM_UI.equals(packageName)) {
+                try {
+                    android.content.SharedPreferences sp = getRemotePreferences("modifier_settings");
+                    ModuleSettings.setRemotePreferences(sp);
+                    DesktopClockSettingsBridge.setPreferences(sp);
+                    Application application = currentApplication();
+                    if (application != null) DesktopClockSettingsBridge.attach(application);
+                    installSafely(SYSTEM_UI, "设置加载器", this::installSettingsLoader);
+                } catch (Throwable error) {
+                    log(Log.WARN, TAG, "stack-only bridge bootstrap failed", error);
+                }
+            }
+            return;
+        }
         logSpotifyEntry(packageName, "before settings");
         try {
             if (!SYSTEM_UI.equals(packageName) && !SYSTEM_UI_PLUGIN.equals(packageName)
@@ -314,6 +339,21 @@ public final class MyHyperModifier extends XposedModule {
                 && ModuleScopePackage.INCALL_UI.equals(Application.getProcessName())) return;
         if (isDouyinProcess() && !packageName.equals(Application.getProcessName())) return;
         if (ModuleScopePackage.INCALL_UI.equals(packageName)) return;
+        // Stack-only build: nothing else is installed in any scoped process.
+        if (STACK_ONLY) {
+            if (SYSTEM_UI.equals(packageName)) {
+                try {
+                    android.content.SharedPreferences sp = getRemotePreferences("modifier_settings");
+                    ModuleSettings.setRemotePreferences(sp);
+                    DesktopClockSettingsBridge.setPreferences(sp);
+                    Application application = currentApplication();
+                    if (application != null) DesktopClockSettingsBridge.attach(application);
+                } catch (Throwable error) {
+                    log(Log.WARN, TAG, "stack-only bridge bootstrap failed", error);
+                }
+            }
+            return;
+        }
         if (LocalWidgetCatalogHooks.PACKAGE.equals(packageName)) {
             // Catalogue-only scope: no resource/context Hooks, blur adapters or desktop bridge.
             if (!packageName.equals(Application.getProcessName())) return;

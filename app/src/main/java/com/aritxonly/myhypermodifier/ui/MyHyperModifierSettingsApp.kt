@@ -1,3 +1,10 @@
+// ---------------------------------------------------------------------------
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-11-17 and 2026-11-18 (see MODIFICATIONS.md).
+// This modified work is distributed under the GNU General Public License v3.0;
+// see LICENSE in the project root.
+// ---------------------------------------------------------------------------
 package com.aritxonly.myhypermodifier
 
 import kotlinx.coroutines.launch
@@ -285,6 +292,8 @@ private fun resolveTopBarButtonMaterialProgress(
     return normalized * normalized * (3f - 2f * normalized)
 }
 
+private const val STACK_ONLY_UI = true
+
 @Composable
 fun MyHyperModifierSettingsApp() {
     val context = LocalContext.current
@@ -292,6 +301,17 @@ fun MyHyperModifierSettingsApp() {
     val materialColors = remember(dark) { MhmPresetColors.material(dark) }
     val miuixColors = remember(dark, materialColors) { MhmPresetColors.miuix(materialColors, dark) }
     var settings by remember { mutableStateOf(ModifierSettingsStore.load(context)) }
+    if (STACK_ONLY_UI) {
+        MiuixTheme(colors = miuixColors) {
+            MaterialTheme(colorScheme = materialColors) {
+                StackOnlySettingsPage(settings) { value ->
+                    settings = value
+                    ModifierSettingsStore.save(context, value)
+                }
+            }
+        }
+        return
+    }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->
@@ -602,6 +622,17 @@ internal fun MyHyperModifierDetailSettingsApp(
     val materialColors = remember(dark) { MhmPresetColors.material(dark) }
     val miuixColors = remember(dark, materialColors) { MhmPresetColors.miuix(materialColors, dark) }
     var settings by remember { mutableStateOf(ModifierSettingsStore.load(context)) }
+    if (STACK_ONLY_UI) {
+        MiuixTheme(colors = miuixColors) {
+            MaterialTheme(colorScheme = materialColors) {
+                StackOnlySettingsPage(settings) { value ->
+                    settings = value
+                    ModifierSettingsStore.save(context, value)
+                }
+            }
+        }
+        return
+    }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner, context) {
         val observer = LifecycleEventObserver { _, event ->

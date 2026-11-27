@@ -1,5 +1,8 @@
 # HyperModifier
 
+> **本仓库为「堆叠精简版」修改分支**：仅保留「允许安卓小组件堆叠」功能，其余特性默认关闭且不提供设置入口。构建、安装与修改说明见 [README-STACKONLY.md](README-STACKONLY.md) 与 [MODIFICATIONS.md](MODIFICATIONS.md)。
+
+
 - [1.5.2 更新日志](RELEASE_NOTES_v1.5.2.md)
 - [1.5.2 发布检查](docs/testing/RELEASE_1.5.2_CHECKLIST.md)
 - [1.5.1 更新日志](RELEASE_NOTES_v1.5.1.md)
