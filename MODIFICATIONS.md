@@ -7,7 +7,7 @@
 | 上游项目 | HyperModifier — <https://github.com/AritxOnly/HyperModifier> |
 | 上游版本 | v1.6.0（tag `v1.6.0`，源码包 `HyperModifier-v1.6.0.zip`） |
 | 修改内容 | 见下方「修改文件清单」 |
-| 修改日期 | 主功能裁剪：2026-11-17；设置界面精简与首次发布构建：2026-11-18；修改声明与分发包整理：2026-11-27 |
+| 修改日期 | 主功能裁剪：2026-11-17；设置界面精简与首次发布构建：2026-11-18；修改声明与分发包整理：2026-11-27；致谢（上游贡献者名单）与 README 精简：2026-12-03 |
 | 许可证 | GNU General Public License v3.0（全文见 `LICENSE`） |
 | 上游与本文档的关系 | 本文档为修改声明，不改变上游的版权归属；上游版权与第三方许可见 `LICENSE`、`THIRD_PARTY_NOTICES.md` |
 
@@ -48,14 +48,19 @@
 
 7. `app/src/main/java/com/aritxonly/myhypermodifier/ui/StackOnlyScreen.kt`（**新增文件**）
    - 只包含一个开关「允许安卓小组件堆叠」及其说明文字的精简设置页，写入 `ModifierSettings.androidWidgetStackEnabled`。
+   - 2026-12-03 增加「致谢」区块：列出上游作者 AritxOnly 与贡献者 TerryMifan0406、zzzsw7（点击打开各自的 GitHub 主页）。
 
 8. `README.md`
-   - 仅在顶部插入一行指向 `README-STACKONLY.md` / `MODIFICATIONS.md` 的说明；其余内容保持上游原样。
+   - 2026-11-18 起：顶部插入一行指向 `README-STACKONLY.md` / `MODIFICATIONS.md` 的说明，其余内容保持上游原样。
+   - 2026-12-03：改写为面向本精简版的独立 README，删除上游的大量发布日志链接、测试清单链接等与本构建无关的内容；上游原始 README 可在本仓库首个提交 `2e9dd9e` 中查看。
 
 9. `README-STACKONLY.md`、`MODIFICATIONS.md`（**新增文档**）
    - 本修改版本的构建、安装与许可证/修改说明。
 
-另：上述第 1、3、4、5、6、7 项涉及的源文件顶部均已加注「Modified file for the HyperModifier "stack-only" build …」的修改声明注释（2026-11-18 添加）。
+10. `app/src/main/java/com/aritxonly/myhypermodifier/ui/AuthorRow.kt`、`app/src/main/java/com/aritxonly/myhypermodifier/ui/SystemFeatureSettingsPages.kt`
+   - 2026-12-03：`AuthorRow(...)` 新增可选参数 `subtitle: String = "作者 · GitHub"`；上游「关于与致谢」页（`AboutSettingsPage`）在 AritxOnly、TerryMiFan 之后新增贡献者 `zzzsw7`（`authors/zzzsw7.jpg` 头像资源不存在时按原有逻辑留空，不报错）。
+
+另：上述第 1、3、4、5、6、7、10 项涉及的源文件顶部均已加注「Modified file for the HyperModifier "stack-only" build …」的修改声明注释（2026-11-18 / 2026-12-03 添加）。
 
 ## 未修改的部分
 

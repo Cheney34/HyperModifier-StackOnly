@@ -1,3 +1,7 @@
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-12-03 (see MODIFICATIONS.md).
+// This file is distributed under the GNU General Public License v3.0; see LICENSE.
 package com.aritxonly.myhypermodifier
 
 import android.content.Context
@@ -830,6 +834,7 @@ internal fun AboutSettingsPage(padding: PaddingValues, settings: ModifierSetting
             SettingsSection(topLabel = "关于与致谢", containerAlpha = 0.5f + progress * 0.5f) {
                 AuthorRow("AritxOnly", "authors/aritxonly.jpg", "https://github.com/AritxOnly")
                 AuthorRow("TerryMiFan", "authors/terrymifan.jpg", "https://github.com/TerryMifan0406")
+                AuthorRow("zzzsw7", "authors/zzzsw7.jpg", "https://github.com/zzzsw7", subtitle = "贡献者 · GitHub")
             }
             SettingsSection(containerAlpha = 0.5f + progress * 0.5f) {
                 SettingItem("HyperBlackScreen", "功能参考与适配贡献 · 酷安@不愧是小睦")

@@ -1,3 +1,7 @@
+// Modified file for the HyperModifier "stack-only" build.
+// Upstream base: HyperModifier v1.6.0 (https://github.com/AritxOnly/HyperModifier).
+// Modifications made on 2026-12-03 (see MODIFICATIONS.md).
+// This file is distributed under the GNU General Public License v3.0; see LICENSE.
 package com.aritxonly.myhypermodifier
 
 import android.graphics.BitmapFactory
@@ -21,7 +25,7 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
-internal fun AuthorRow(name: String, asset: String, url: String) {
+internal fun AuthorRow(name: String, asset: String, url: String, subtitle: String = "作者 · GitHub") {
     val context = LocalContext.current
     val appContext = context.applicationContext
     val avatar by produceState<ImageBitmap?>(null, asset) {
@@ -42,7 +46,7 @@ internal fun AuthorRow(name: String, asset: String, url: String) {
         }
         Column {
             Text(name, style = MiuixTheme.textStyles.body1)
-            Text("作者 · GitHub", style = MiuixTheme.textStyles.body2,
+            Text(subtitle, style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }

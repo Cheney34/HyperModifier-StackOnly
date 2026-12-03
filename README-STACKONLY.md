@@ -71,10 +71,14 @@ echo 'sdk.dir=/path/to/android-sdk' > local.properties
 
 release 构建会启用 R8（`isMinifyEnabled = true`），未使用的上游特性代码基本会被裁掉，这也是本 APK 体积明显小于官方版的原因。`app/proguard-rules.pro` 里的 `-adaptresourcefilecontents META-INF/xposed/java_init.list` 会在混淆后自动改写 Xposed 入口类名，请勿删除。
 
+## 致谢
+
+上游作者与维护者 [AritxOnly](https://github.com/AritxOnly)，代码贡献者 [TerryMifan0406](https://github.com/TerryMifan0406)、[zzzsw7](https://github.com/zzzsw7)。本精简版只是在他们工作的基础上做裁剪，功能本身的功劳属于上游。
+
 ## 许可证
 
 本修改版本以 **GNU General Public License v3.0** 分发，全文见 [LICENSE](LICENSE)。它是基于上游 HyperModifier v1.6.0（同样以 GPL-3.0 分发）的修改版本，修改内容与日期见 [MODIFICATIONS.md](MODIFICATIONS.md)。
 
 第三方组件与素材的许可证归属见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)（Material Symbols 图标为 Apache-2.0，涉及 MIT/Apache-2.0 的引用组件也一并保留在其原始许可证下）。
 
-上游 README 中的功能说明、文档与变更日志保留原样，仅作为历史参考；其中的大多数特性在本构建中不可用。
+上游的功能说明、文档与变更日志请见 [上游仓库](https://github.com/AritxOnly/HyperModifier)；本仓库的 `README.md` 已改写为只描述本构建，不再保留上游的运行日志链接。
